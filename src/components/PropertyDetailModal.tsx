@@ -47,20 +47,26 @@ export default function PropertyDetailModal({ property, isOpen, onClose }: Prope
   return (
     <AnimatePresence>
       {isOpen && (
-        <div id="property-modal-overlay" className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm overflow-y-auto">
+        <div 
+          id="property-modal-overlay" 
+          onClick={onClose}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm overflow-y-auto cursor-pointer"
+        >
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 30 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 30 }}
             transition={{ type: 'spring', duration: 0.5 }}
+            onClick={(e) => e.stopPropagation()}
             id="property-modal-wrapper"
-            className="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8"
+            className="relative w-full max-w-4xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden my-8 cursor-default"
           >
             {/* Close Button on Top Media */}
             <button
               onClick={onClose}
-              className="absolute top-4 right-4 z-10 p-2.5 bg-slate-950/70 border border-slate-800 backdrop-blur text-slate-300 hover:text-slate-100 rounded-full transition-colors"
+              className="absolute top-4 right-4 z-30 p-2.5 bg-slate-950/85 border border-slate-800 backdrop-blur text-slate-300 hover:text-slate-100 rounded-full transition-all active:scale-95 shadow-md shadow-black/40"
               id="close-property-modal-btn"
+              title="Close dialog"
             >
               <X className="w-5 h-5" />
             </button>
@@ -217,12 +223,21 @@ export default function PropertyDetailModal({ property, isOpen, onClose }: Prope
                         />
                       </div>
 
-                      <button
-                        type="submit"
-                        className="w-full py-3 bg-amber-500 hover:bg-amber-600 font-bold text-xs text-slate-950 rounded-xl tracking-wider uppercase transition-colors flex items-center justify-center gap-2"
-                      >
-                        <Send className="w-4 h-4" /> Request Private Session
-                      </button>
+                      <div className="flex gap-3 pt-1">
+                        <button
+                          type="button"
+                          onClick={onClose}
+                          className="flex-1 py-3 border border-slate-800 hover:border-slate-700 hover:bg-slate-800/30 font-bold text-xs text-slate-300 rounded-xl uppercase tracking-wide transition-all active:scale-95"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="submit"
+                          className="flex-[2] py-3 bg-amber-500 hover:bg-amber-600 font-bold text-xs text-slate-950 rounded-xl tracking-wider uppercase transition-all flex items-center justify-center gap-2 shadow-lg shadow-amber-500/10 active:translate-y-[1px]"
+                        >
+                          <Send className="w-4 h-4" /> Request Private Session
+                        </button>
+                      </div>
                     </form>
                   ) : (
                     <div className="py-8 text-center flex flex-col items-center justify-center space-y-4">
@@ -235,9 +250,9 @@ export default function PropertyDetailModal({ property, isOpen, onClose }: Prope
                       </p>
                       <button
                         onClick={handleReset}
-                        className="px-4 py-2 bg-slate-800 border border-slate-700 text-xs hover:bg-slate-700 rounded-lg text-slate-200"
+                        className="w-full sm:w-auto px-6 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 font-bold uppercase tracking-wider rounded-xl transition-all"
                       >
-                        Reset Portal
+                        Close Window
                       </button>
                     </div>
                   )}
