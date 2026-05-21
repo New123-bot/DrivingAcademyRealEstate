@@ -1,0 +1,6 @@
+{
+  "name": "Apex Driving Academy & Real Estate",
+  "description": "A premium, responsive website promoting a high-quality motor driving school and an exquisite luxury real estate service.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
