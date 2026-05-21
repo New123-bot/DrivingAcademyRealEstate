@@ -1,0 +1,129 @@
+{
+  "entities": {
+    "Property": {
+      "title": "Property Listing",
+      "description": "Luxury property asset managed in Apex Real Estate",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "description": "Title of the listing" },
+        "price": { "type": "string", "description": "Formatted price (e.g., $2,500,000 or $12,500/mo)" },
+        "location": { "type": "string", "description": "Location address or area" },
+        "type": { "type": "string", "enum": ["Villa", "Penthouse", "Townhouse", "Commercial", "Mansion"] },
+        "status": { "type": "string", "enum": ["Buy", "Rent"] },
+        "beds": { "type": "number", "description": "Number of bedrooms" },
+        "baths": { "type": "number", "description": "Number of bathrooms" },
+        "area": { "type": "string", "description": "Area size, e.g. 5,800 Sq Ft" },
+        "image": { "type": "string", "description": "Primary storage or unsplash image URL" },
+        "description": { "type": "string", "description": "Extensive property narrative" },
+        "features": { "type": "array", "description": "Key luxury features" },
+        "isFeatured": { "type": "boolean", "description": "Toggle featured showcase" }
+      },
+      "required": ["id", "title", "price", "location", "type", "status", "beds", "baths", "image", "description"]
+    },
+    "DrivingPackage": {
+      "title": "Driving School Package",
+      "description": "Training syllabus packages",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "price": { "type": "string" },
+        "duration": { "type": "string" },
+        "classes": { "type": "string" },
+        "target": { "type": "string" },
+        "features": { "type": "array" },
+        "vehicleType": { "type": "string", "enum": ["Manual & Automatic", "Automatic Only", "Manual Only", "Heavy Duty"] }
+      },
+      "required": ["id", "name", "price", "duration", "classes", "target", "features", "vehicleType"]
+    },
+    "GalleryItem": {
+      "title": "Gallery Image Asset",
+      "description": "Media center showcase item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["driving", "property", "event", "customer"] },
+        "image": { "type": "string" }
+      },
+      "required": ["id", "title", "category", "image"]
+    },
+    "Testimonial": {
+      "title": "Client Testimonial",
+      "description": "Client review and ratings record",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "business": { "type": "string", "enum": ["Driving School", "Real Estate"] },
+        "rating": { "type": "number" },
+        "text": { "type": "string" },
+        "image": { "type": "string" }
+      },
+      "required": ["id", "name", "role", "business", "rating", "text"]
+    },
+    "HeroSettings": {
+      "title": "Hero Configuration",
+      "description": "Homepage hero content controls",
+      "type": "object",
+      "properties": {
+        "drivingTitle": { "type": "string" },
+        "drivingSubtitle": { "type": "string" },
+        "drivingBtnText": { "type": "string" },
+        "drivingImage": { "type": "string" },
+        "realtyTitle": { "type": "string" },
+        "realtySubtitle": { "type": "string" },
+        "realtyBtnText": { "type": "string" },
+        "realtyImage": { "type": "string" }
+      },
+      "required": ["drivingTitle", "realtyTitle"]
+    },
+    "ContactSettings": {
+      "title": "Contact Registry Settings",
+      "description": "Address book, social metrics, phones, business hours and positions",
+      "type": "object",
+      "properties": {
+        "phone": { "type": "string" },
+        "whatsapp": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "hoursWeekdays": { "type": "string" },
+        "hoursSaturdays": { "type": "string" },
+        "hoursSundays": { "type": "string" },
+        "gmapsEmbedUrl": { "type": "string" },
+        "facebookUrl": { "type": "string" },
+        "instagramUrl": { "type": "string" },
+        "linkedinUrl": { "type": "string" }
+      },
+      "required": ["phone", "email", "address"]
+    }
+  },
+  "firestore": {
+    "/properties/{propertyId}": {
+      "schema": "Property",
+      "description": "Luxury MLS showcase listings and details"
+    },
+    "/drivingPackages/{packageId}": {
+      "schema": "DrivingPackage",
+      "description": "Academy course definitions and lesson tiers"
+    },
+    "/gallery/{galleryId}": {
+      "schema": "GalleryItem",
+      "description": "Interactive media asset feeds"
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": "Testimonial",
+      "description": "Customer reviews, feedback rating blocks"
+    },
+    "/configs/hero": {
+      "schema": "HeroSettings",
+      "description": "Configuration for homepage interactive splits hero text"
+    },
+    "/configs/contact": {
+      "schema": "ContactSettings",
+      "description": "Contact info fields, social networks links, and business hours"
+    }
+  }
+}
